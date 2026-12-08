@@ -117,7 +117,7 @@ fun ClientsScreen(
         ) {
             SearchField(
                 value = vm.query,
-                onValueChange = vm::setQuery,
+                onValueChange = vm::updateQuery,
                 placeholder = "Naziv, adresa, telefon…",
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )

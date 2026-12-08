@@ -98,7 +98,7 @@ fun OrdersScreen(
             ) {
                 SearchField(
                     value = vm.query,
-                    onValueChange = vm::setQuery,
+                    onValueChange = vm::updateQuery,
                     placeholder = "Klijent, adresa, opis, materijal…",
                 )
                 StatusFilterRow(

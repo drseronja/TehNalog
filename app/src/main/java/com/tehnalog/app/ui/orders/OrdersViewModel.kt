@@ -65,7 +65,7 @@ class OrdersViewModel(private val repo: Repository) : ViewModel() {
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), OrdersUiState())
 
-    fun setQuery(value: String) {
+    fun updateQuery(value: String) {
         query = value
     }
 
