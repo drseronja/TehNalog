@@ -1,11 +1,15 @@
 # Automatska izgradnja APK fajla na GitHubu.
-# Pokreće se pri svakom uploadu (push) ili ručno: Actions -> Build APK -> Run workflow.
-# Gotov APK: otvori završeni "run" -> dolje "Artifacts" -> TehNalog-APK.
+# Pokreće se pri svakom uploadu (push) na main ili ručno: Actions -> Build APK -> Run workflow.
+# Gotov APK: kartica "Releases" (desno na početnoj stranici repozitorija) ili grana "apk".
 name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -32,3 +36,23 @@ jobs:
         with:
           name: TehNalog-APK
           path: TehNalog.apk
+
+      - name: Release (preuzimanje sa telefona)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: TehNalog build ${{ github.run_number }}
+          body: Instaliraj TehNalog.apk na telefon.
+          files: TehNalog.apk
+          make_latest: true
+
+      - name: Spremi APK u granu "apk"
+        run: |
+          mkdir /tmp/apkbranch && cp TehNalog.apk /tmp/apkbranch/
+          cd /tmp/apkbranch
+          git init -q -b apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add TehNalog.apk
+          git commit -q -m "APK build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
