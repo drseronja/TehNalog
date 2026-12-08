@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Fotografije naloga (dijeljenje izvještaja sa slikama) -->
+    <files-path name="photos" path="photos/" />
+    <!-- Privremeni fajl za snimanje kamerom -->
+    <cache-path name="camera" path="camera/" />
+</paths>
